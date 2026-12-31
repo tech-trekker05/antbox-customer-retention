@@ -1,0 +1,6 @@
+Stage,Rows,Revenue,Rows Removed,Revenue Removed
+Original Dataset,1067371,19287250.568,0,0.0
+Removed Worksheet Overlap,1044848,18909762.118,22523,377488.44999999925
+Removed Missing Customer IDs,809561,16343669.037999999,235287,2566093.080000002
+Removed Invalid Transactions,809491,16343669.038,70,-1.862645149230957e-09
+Final Clean Dataset,809491,16343669.038,0,-0.0
