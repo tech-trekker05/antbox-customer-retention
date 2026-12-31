@@ -2,7 +2,6 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import plotly.express as px
 from pathlib import Path
 
 st.set_page_config(
@@ -209,37 +208,16 @@ left, right = st.columns([1.2, 1])
 
 with left:
 
-    fig = px.bar(
-        results,
-        x="Policy",
-        y="Net Profit",
-        color="Policy",
-        text_auto=".2f",
-        color_discrete_sequence=[
-            "#E76F51",
-            "#E9C46A",
-            "#2A9D8F"
-        ],
-        title="Simulated Net Profit by Policy"
-    )
+    st.markdown("#### Simulated Net Profit by Policy")
 
-    fig.update_layout(
-        showlegend=False,
+    chart_data = results.set_index("Policy")[["Net Profit"]]
+
+    st.bar_chart(
+        chart_data,
+        color="#2A9D8F",
         height=400,
-        yaxis_title="Net Profit ($)",
-        xaxis_title=""
-    )
-
-    fig.add_hline(
-        y=0,
-        line_color="gray"
-    )
-
-    st.plotly_chart(
-        fig,
         use_container_width=True
     )
-
 with right:
 
     st.markdown("#### Financial Performance")
